@@ -1,0 +1,407 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Style pour la modale de création de RDV */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 550px;
+  color: #333;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+}
+
+.modal-content form label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+.modal-content form input,
+.modal-content form select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.modal-actions {
+  margin-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.delete-button {
+  background-color: #e74c3c;
+  color: white;
+}
+.delete-button:hover {
+  background-color: #c0392b;
+}
+
+.content {
+  padding: 20px;
+}
+
+/* frontend/src/App.css */
+
+/* Styles pour la barre de navigation */
+.navbar {
+  background-color: #ffffff; /* Fond blanc pour un look plus moderne */
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.navbar-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2C3E50; /* Gris Foncé */
+  text-decoration: none;
+}
+
+.navbar-links {
+  margin-left: auto; /* Pousse les liens à droite */
+  display: flex;
+  gap: 25px;
+}
+
+.nav-link {
+  color: #555;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+  color: #005A9C; /* Bleu Profond au survol */
+}
+
+/* Style pour le lien de la page active */
+.nav-link.active {
+  color: #005A9C; /* Bleu Profond */
+  border-bottom: 2px solid #005A9C;
+}
+
+/* frontend/src/App.css (à la suite) */
+
+/* Conteneur principal pour les pages */
+.page-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Style pour les cartes (utilisé pour les formulaires, listes, etc.) */
+.card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 30px;
+}
+
+/* Styles pour les formulaires */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+form h3 {
+  margin-top: 0;
+  text-align: center;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box; /* Important pour que le padding ne casse pas la largeur */
+}
+
+/* Styles pour les boutons */
+button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+button[type="submit"] {
+  background-color: #005A9C; /* Bleu Profond */
+  color: white;
+}
+
+button[type="submit"]:hover {
+  background-color: #004a80;
+}
+
+/* Styles pour la liste des patients */
+.patient-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  background-color: #fafafa;
+}
+
+.patient-list-item span {
+  font-weight: 500;
+}
+
+.patient-list-item button {
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+
+.fc {
+  height: 100%;
+}
+
+/* Change la couleur des boutons principaux du calendrier (Mois, Semaine, etc.) */
+.fc .fc-button-primary {
+  background-color: #005A9C !important; /* Notre Bleu Profond */
+  border-color: #005A9C !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.fc .fc-button-primary:hover {
+  background-color: #004a80 !important;
+  border-color: #004a80 !important;
+}
+
+/* Met en surbrillance le jour actuel */
+.fc .fc-day-today {
+  background-color: #F4F7F9 !important; /* Notre Gris Clair */
+}
+
+/* Change la couleur par défaut des événements */
+.fc-event {
+  background-color: #48BDB3 !important; /* Notre Vert d'Eau */
+  border-color: #48BDB3 !important;
+}
+
+/* frontend/src/App.css (à la fin) */
+.agenda-layout {
+  display: flex;
+  gap: 30px;
+}
+
+.agenda-main {
+  flex: 3; /* Le calendrier prend 3/4 de la place */
+}
+
+.agenda-sidebar {
+  flex: 1; /* La barre latérale prend 1/4 de la place */
+}
+
+.waiting-list {
+  list-style: none;
+  padding: 0;
+}
+
+.waiting-list-item {
+  background-color: #F4F7F9;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+/* frontend/src/App.css (à la fin) */
+
+/* Dans App.css */
+.invoice-button {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  /* On ajoute une petite marge pour le décoller du texte */
+  margin-left: 8px; 
+}
+
+.invoice-button:hover {
+  background-color: #2ecc71;
+}
+
+
+.fc .fc-timegrid-slot {
+  height: 40px; /* La valeur par défaut est basse. N'hésite pas à ajuster cette valeur (ex: 50px) si tu veux plus d'espace. */
+}
+----------------------------------- */
+
+.event-content-wrapper {
+  display: flex; /* Active Flexbox */
+  flex-direction: column;
+  justify-content: space-between; /* Pousse le texte à gauche et le bouton à droite */
+  align-items: flex-start; /* Aligne les éléments en haut */
+  height: 100%; /* S'assure de remplir tout le bloc vert */
+  width: 100%;
+  padding: 3px;
+  box-sizing: border-box; /* Pour que le padding ne casse pas la mise en page */
+}
+
+.event-text {
+  /* Le conteneur du texte reste simple */
+  line-height: 1.3;
+}
+
+/* Le style du bouton reste similaire, mais on s'assure qu'il ne grandit/rétrécit pas */
+.invoice-button {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  flex-shrink: 0; /* Empêche le bouton de rétrécir si le texte est long */
+  align-self: center; /* Centre le bouton verticalement par rapport au texte */
+}
+
+.invoice-button:hover {
+  background-color: #2ecc71;
+}
+
+.fc .fc-timegrid-slot {
+  height: 110px; /* N'hésitez pas à ajuster cette valeur */
+}
+.fc-timegrid-col {
+    min-width: 150px; /* Ajustez si nécessaire */
+}
+
+
+/* frontend/src/App.css (à la fin) */
+
+/* ------------------------- */
+/* STYLES POUR L'IMPRESSION  */
+/* ------------------------- */
+@media print {
+  /* Par défaut, on cache tout */
+  body * {
+    visibility: hidden;
+  }
+
+  /* On rend visible uniquement nos zones imprimables et leurs enfants */
+  #facture-printable-area, #facture-printable-area *,
+  #ordonnance-printable-area, #ordonnance-printable-area * {
+    visibility: visible;
+  }
+
+  /* On s'assure que la zone occupe toute la page */
+  #facture-printable-area, #ordonnance-printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    box-shadow: none;
+    border: none;
+  }
+
+  /* On cache la barre de navigation, même si elle n'est pas dans le body * */
+  .navbar {
+    display: none;
+  }
+  
+  /* On cache les boutons d'action lors de l'impression */
+  .action-buttons {
+    display: none;
+  }
+
+  /* Pour l'ordonnance, on cache le formulaire pour ne garder que le contenu */
+  .ordonnance-form label, .ordonnance-form button {
+    display: none;
+  }
+  .ordonnance-form textarea {
+    border: none; /* Enlève les bordures de la zone de texte */
+    resize: none; /* Empêche le redimensionnement */
+    height: 600px; /* Donne une hauteur fixe */
+  }
+
+  /* On affiche le header de l'ordonnance seulement à l'impression */
+  .print-header {
+      display: block !important;
+  }
+}
+
+/* En temps normal, on cache le header de l'ordonnance */
+.print-header {
+    display: none;
+}

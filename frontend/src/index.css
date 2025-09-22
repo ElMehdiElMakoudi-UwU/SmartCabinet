@@ -1,0 +1,24 @@
+/* frontend/src/index.css */
+
+/* 1. Importer la police Poppins depuis Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* 2. Définir les styles de base pour toute l'application */
+body {
+  margin: 0;
+  /* On applique notre police à tout le projet */
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* On utilise nos couleurs de la planche de style */
+  background-color: #F4F7F9; /* Gris Clair */
+  color: #2C3E50; /* Gris Foncé pour le texte */
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
